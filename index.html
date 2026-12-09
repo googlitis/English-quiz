@@ -57,9 +57,6 @@
   .result-title.ng { color: var(--danger); }
   .official-ans { font-size: 0.95rem; line-height: 1.5; color: #e2e8f0; margin-bottom: 8px; }
   .note-text { font-size: 0.85rem; color: var(--muted); }
-  .diff-ok { color: var(--success); font-weight: 600; }
-  .diff-ng { color: var(--danger); text-decoration: line-through; }
-  .diff-miss { color: var(--warning); font-weight: 600; }
 </style>
 </head>
 <body>
@@ -133,7 +130,6 @@
 
 <script>
 const QUESTIONS = [
-  // --- 6: Holmes / 今日の表現1-5 / Obama ---
   { lec:"6", cat:"text", dir:"英→日", q:"'How in the world did you deduce that?' I asked.", a:"「いったいどうやって推理したんだい?」私は尋ねた。", chunks:["「いったいどうやって","推理したんだい?」","私は尋ねた。"], distractors:["なぜ気づいたんだい?」","彼は叫んだ。"], note:"How in the world...? = いったいどうやって...? / deduce = 推理する" },
   { lec:"6", cat:"text", dir:"英→日", q:"'I have no time for trifles,' he answered brusquely.", a:"「つまらんことを言っている暇はないよ」と彼はそっけなく言った。", chunks:["「つまらんことを","言っている暇はないよ」と","彼はそっけなく言った。"], distractors:["「急いでいるんだ」と","彼は優しく微笑んだ。"], note:"trifles = とるに足らないこと / brusquely = そっけなく" },
   { lec:"6", cat:"text", dir:"英→日", q:"You broke the thread of my thoughts; but perhaps it is as well.", a:"考えごとをしていた最中だったんでね。しかしそのほうが（声をかけられたほうが）いいのだろう。", chunks:["考えごとをしていた最中だったんでね。","しかしそのほうが","いいのだろう。"], distractors:["眠っていたところだったんだ。","きっと悪い結果になるだろう。"], note:"thread of my thoughts = 思考の糸 / it is as well = それがよいことだ" },
@@ -152,7 +148,6 @@ const QUESTIONS = [
   { lec:"6", cat:"reverse", dir:"日→英", q:"無礼ですまん。", a:"Excuse my rudeness.", note:"ホームズ対話より" },
   { lec:"6", cat:"reverse", dir:"日→英", q:"つまらんことを言っている暇はないよ。", a:"I have no time for trifles.", note:"ホームズ対話より" },
 
-  // --- 7: Poems / 今日の表現 / Cooking ---
   { lec:"7", cat:"text", dir:"英→日", q:"I know the heart can be a fragile and dangerous thing.", a:"心というものは、壊れやすく、そして危険な存在になりうることを僕は知っている。", chunks:["心というものは、","壊れやすく、そして危険な存在になりうることを","僕は知っている。"], distractors:["記憶というものは、","頑丈で安全な場所であることを"], note:"fragile = 壊れやすい、傷つきやすい" },
   { lec:"7", cat:"text", dir:"英→日", q:"When it breaks, the ends are often jagged and will cut the hands of people who are just trying to help you clean up the mess.", a:"もしそれが破損したら、その割れ目はしばしばギザギザに尖っていて、ただあなたの力になろうとしているだけの人々の手を切ってしまうだろう、散らかった破片の後始末を手伝おうとしているだけなのに。", chunks:["もしそれが破損したら、","その割れ目はしばしばギザギザに尖っていて、","ただ力になろうとしている人々の手を切ってしまうだろう、","後始末を手伝おうとしているだけなのに。"], distractors:["すぐに元通りに修復されて、","誰にも気づかれないだろう、"], note:"jagged = ギザギザの / clean up the mess = 後始末をする" },
   { lec:"7", cat:"text", dir:"英→日", q:"But I also know that pain is nomadic. It doesn't like to stay in one place for too long.", a:"でも同時に、僕は知っている、痛みとはさすらいの性質を持つものだということを。それはとどまることを好まないのだ、ひとつの場所にあまりにも長くは。", chunks:["でも同時に、僕は知っている、","痛みとはさすらいの性質を持つものだということを。","それはとどまることを好まないのだ、","ひとつの場所にあまりにも長くは。"], distractors:["喜びは永遠に続くものだということを。","いつも同じ場所に居座るのだ、"], note:"nomadic = 遊牧の、さすらいの" },
@@ -162,7 +157,7 @@ const QUESTIONS = [
   { lec:"7", cat:"text", dir:"英→日", q:"The only things that stayed were me and all this joy. Is there a better way to live?", a:"その場に残った唯一の存在は、ぼくと、このあふれる喜ばしい気持ちだけだった。これより良い生き方なんてあるだろうか?", chunks:["その場に残った唯一の存在は、","ぼくと、このあふれる喜ばしい気持ちだけだった。","これより良い生き方なんてあるだろうか?"], distractors:["部屋に残ったのは後悔だけだった。","これほど辛い日々があるだろうか?"], note:"反語疑問文：これより良い生き方などない" },
 
   { lec:"7", cat:"expr", dir:"日→英", q:"大丈夫、間に合うよ。", a:"You're fine. You will make it in time.", note:"make it in time = 間に合う" },
-  { lec:"7", cat:"expr", dir:"日→英", q:"日曜までというのは、土曜の夜が締め切りだということですか、それとも日曜の夜ですか?", a:"When you say "by Sunday", does it mean the deadline is Saturday night, or Sunday night?", note:"deadline = 締め切り" },
+  { lec:"7", cat:"expr", dir:"日→英", q:"日曜までというのは、土曜の夜が締め切りだということですか、それとも日曜の夜ですか?", a:"When you say \"by Sunday\", does it mean the deadline is Saturday night, or Sunday night?", note:"deadline = 締め切り" },
   { lec:"7", cat:"expr", dir:"日→英", q:"到着が10分遅れます。", a:"I will be late by 10 mins.", note:"by + 差を表す数量" },
   { lec:"7", cat:"expr", dir:"日→英", q:"準備が整うまで延期したら?", a:"Why don't you put it off until it's ready?", note:"put ~ off = 〜を延期する" },
 
@@ -171,7 +166,6 @@ const QUESTIONS = [
   { lec:"7", cat:"list", dir:"日→英", q:"だから、うまい。うまいに決まっている（うまいということに驚かされることはない）。", a:"So it was delicious. No big surprises there.", note:"No big surprises there = 驚くことはない、当然だ" },
   { lec:"7", cat:"list", dir:"日→英", q:"それで本当の問題児は、ソーセージだということになった。これはとても美味しかったけれども、グリルで調理したときにちょっとパサパサになってしまった。", a:"And the real problem child turned out to be the sausage, which was really tasty, but ended up getting a little dry on the grill.", note:"turn out to be ~ = 〜だとわかる" },
 
-  // --- 8: Gettysburg / 今日の表現 / About flying ---
   { lec:"8", cat:"text", dir:"英→日", q:"But, in a larger sense, we can not dedicate - we can not consecrate - we can not hallow - this ground.", a:"しかし、より大きな意味では、私たちがこの地を、捧げたり、聖別したり、聖いものとすることはできない。", chunks:["しかし、より大きな意味では、","私たちがこの地を、","捧げたり、聖別したり、聖いものとすることはできない。"], distractors:["狭い意味においては、","私たちが新たに開拓しなければならない。"], note:"dedicate → consecrate → hallow と段階的に意味が強まる" },
   { lec:"8", cat:"text", dir:"英→日", q:"The brave men, living and dead, who struggled here, have consecrated it, far above our poor power to add or detract.", a:"死んでいるにせよ生きているにせよ、ここで戦った勇敢な人々がすでにこの地を聖なるものとしたのであり、それは私たちの足らない力では何かつけ加えたり損なったりすることができないほどである。", chunks:["死んでいるにせよ生きているにせよ、","ここで戦った勇敢な人々がすでにこの地を聖なるものとしたのであり、","私たちの足らない力では","何かつけ加えたり損なったりすることができないほどである。"], distractors:["生き残った指導者たちが、","私たちの力によって容易に作り変えられるほどである。"], note:"far above ~ = 〜をはるかに超えて / add or detract = 付け加える・損なう" },
   { lec:"8", cat:"text", dir:"英→日", q:"The world will little note, nor long remember what we say here, but it can never forget what they did here.", a:"世界は、私たちがここで語ることについて、ほとんど気づくこともないし、長く覚えていることもないだろうが、彼らがここで成したことを決して忘れることはない。", chunks:["世界は、私たちがここで語ることについて、","ほとんど気づくこともないし、長く覚えていることもないだろうが、","彼らがここで成したことを","決して忘れることはない。"], distractors:["世界は私たちの演説を永遠に称賛し、","彼らの行動をすぐに忘れてしまうだろう。"], note:"little = ほとんど〜ない（準否定）/ nor = 〜もまた…ない" },
@@ -190,7 +184,6 @@ const QUESTIONS = [
   { lec:"8", cat:"list", dir:"日→英", q:"いつも新しいこと、違ったことがある。学び続けないと。", a:"Something new, something different. You got to keep learning.", note:"keep ~ing = 〜し続ける" },
   { lec:"8", cat:"list", dir:"日→英", q:"楽しいよ。これ以上いい気分はないと思う。", a:"It's great. There's no better feeling, I think.", note:"There's no better ~ = これ以上良い〜はない" },
 
-  // --- 9: Snopes / 今日の表現 / Punting ---
   { lec:"9", cat:"text", dir:"英→日", q:"In late September 2025, an image claiming to show an octopus helping a diver with underwater maintenance tasks began circulating on Facebook.", a:"2025年9月下旬、水中での保守作業でダイバーを手伝うタコを写していると主張する画像が、Facebook上で出回り始めた。", chunks:["2025年9月下旬、","水中での保守作業でダイバーを手伝うタコを写していると主張する画像が、","Facebook上で出回り始めた。"], distractors:["2024年の春に、","深海魚が船を襲う様子を記録した動画が、","ニュース番組で放送された。"], note:"maintenance tasks = 保守作業 / circulate = 出回る" },
   { lec:"9", cat:"text", dir:"英→日", q:"The image, which appeared to show a diver receiving a wrench from an octopus, quickly went viral, accumulating thousands of reactions, comments and shares.", a:"タコからレンチを受け取るダイバーを写しているように見えたその画像は急速に拡散し、何千ものリアクション、コメント、そしてシェアを集めた。", chunks:["タコからレンチを受け取るダイバーを写しているように見えたその画像は","急速に拡散し、","何千ものリアクション、コメント、そしてシェアを集めた。"], distractors:["サメに襲われるダイバーを写したその写真は","誰にも注目されず、","すぐに削除された。"], note:"go viral = 急速に拡散する / accumulate = 集める、蓄積する" },
   { lec:"9", cat:"text", dir:"英→日", q:"The image was created using a screenshot from a real diving video and digitally altered to insert an octopus holding a wrench.", a:"その画像は実際のダイビング動画のスクリーンショットを使って作成され、レンチを持ったタコを挿入するためにデジタル加工されたものだった。", chunks:["その画像は実際のダイビング動画のスクリーンショットを使って作成され、","レンチを持ったタコを挿入するために","デジタル加工されたものだった。"], distractors:["その写真は完全にCGでゼロから描かれ、","ダイバーの姿を消去するために","手作業で修正されたものだった。"], note:"digitally altered = デジタル加工された / insert = 挿入する" },
@@ -198,7 +191,7 @@ const QUESTIONS = [
   { lec:"9", cat:"text", dir:"英→日", q:"The image in question showed a diver underwater with an octopus appearing to hand a large wrench toward the diver.", a:"問題の画像は、水中にいるダイバーが、ダイバーに大きなレンチを手渡しているように見えるタコと一緒にいるところを示している。", chunks:["問題の画像は、水中にいるダイバーが、","ダイバーに大きなレンチを手渡しているように見えるタコと","一緒にいるところを示している。"], distractors:["最新の映像は、船上にいる研究者が、","タコに小さな餌を与えている様子を","鮮明に映し出している。"], note:"in question = 問題の、該当の（後置修飾）" },
   { lec:"9", cat:"text", dir:"英→日", q:"However, a closer examination raised multiple red flags.", a:"しかしよく調べたところ、いくつもの怪しい点（レッド・フラッグ）が上がった。", chunks:["しかしよく調べたところ、","いくつもの怪しい点（レッド・フラッグ）が","上がった。"], distractors:["さらに簡単な確認をしたところ、","すべての疑問点が","解消された。"], note:"closer examination = より綿密な調査 / raise red flags = 怪しい点を浮かび上がらせる" },
   { lec:"9", cat:"text", dir:"英→日", q:"For instance, Google reverse-image search indicated that the photo was only shared through social media posts and did not appear in any credible news or scientific sources.", a:"例えば、グーグルでの画像の逆検索は、この写真がソーシャルメディアの投稿ばかりで共有されていて、信頼性のあるニュースや科学に関する情報源の中には現れないことを示している。", chunks:["例えば、グーグルでの画像の逆検索は、","この写真がソーシャルメディアの投稿ばかりで共有されていて、","信頼性のあるニュースや科学に関する情報源の中には","現れないことを示している。"], distractors:["専門家への聞き取り調査は、","この写真が大手の新聞社から最初に発表され、","多くの学術論文に引用されていることを","証明している。"], note:"reverse-image search = 画像逆検索 / credible = 信頼できる" },
-  { lec:"9", cat:"text", dir:"英→日", q:"Moreover, the image was based on a frame from an authentic video uploaded to YouTube on Dec. 11 2018, titled, "Saturation Diving 2018."", a:"さらに、この画像は実在する動画で、2018年12月11日にYouTubeにアップロードされ、「2018年飽和潜水」と題名のついた動画からの枠組みに基づいている。", chunks:["さらに、この画像は実在する動画で、","2018年12月11日にYouTubeにアップロードされ、","「2018年飽和潜水」と題名のついた動画からの","枠組みに基づいている。"], distractors:["一方で、この映像は架空の映画で、","昨年テレビで放送された","ドキュメンタリー番組の予告編から","切り抜かれたものである。"], note:"authentic = 本物の、実在する / saturation diving = 飽和潜水" },
+  { lec:"9", cat:"text", dir:"英→日", q:"Moreover, the image was based on a frame from an authentic video uploaded to YouTube on Dec. 11 2018, titled, \"Saturation Diving 2018.\"", a:"さらに、この画像は実在する動画で、2018年12月11日にYouTubeにアップロードされ、「2018年飽和潜水」と題名のついた動画からの枠組みに基づいている。", chunks:["さらに、この画像は実在する動画で、","2018年12月11日にYouTubeにアップロードされ、","「2018年飽和潜水」と題名のついた動画からの","枠組みに基づいている。"], distractors:["一方で、この映像は架空の映画で、","昨年テレビで放送された","ドキュメンタリー番組の予告編から","切り抜かれたものである。"], note:"authentic = 本物の、実在する / saturation diving = 飽和潜水" },
 
   { lec:"9", cat:"expr", dir:"日→英", q:"「最近は本当に物価が高い」「本当にそうだよね!」", a:"Prices are so high these days. They really are.", note:"前の文の Prices are... を受けて They are で応答" },
   { lec:"9", cat:"expr", dir:"日→英", q:"「あなたのご家族もお元気だといいのですが」「おかげさまでみんな元気です。」", a:"I hope your family is doing well. Thank you. They are.", note:"family を構成員一人ひとりとして捉え They are で受ける" },
@@ -214,7 +207,7 @@ let deck = [];
 let currentIdx = 0;
 let score = 0;
 let reviewSet = new Set();
-let inputMode = 'tile'; // 'tile' | 'type'
+let inputMode = 'tile';
 let selectedTiles = [];
 let poolTiles = [];
 let answered = false;
