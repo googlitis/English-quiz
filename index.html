@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>英語総合演習 中間試験対策クイズ</title>
+<title>英語総合演習 クイズ（第11回追加）</title>
 <style>
   :root {
     --bg: #0f172a;
@@ -29,6 +29,8 @@
   button.primary { background: var(--primary); border-color: var(--primary); font-weight: 600; }
   button.primary:hover { background: var(--primary-hover); }
   button.active-mode { background: var(--primary); border-color: var(--primary); font-weight: 600; }
+  .progress-track { height:6px; background:#0f172a; border-radius:999px; overflow:hidden; margin:-6px 0 12px; }
+  .progress-fill { height:100%; width:0%; background:var(--primary); transition:width .2s; }
   .stats-bar { display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--muted); margin-bottom: 12px; background: var(--card); padding: 10px 14px; border-radius: 8px; }
   .quiz-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 16px; }
   .badge-row { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
@@ -62,7 +64,7 @@
 <body>
 <div class="container">
   <header>
-    <h1>英語総合演習 中間対策ドリル</h1>
+    <h1>英語総合演習 ドリル</h1>
     <div style="display:flex; gap:6px;">
       <button id="btn-tile-mode" class="active-mode" onclick="setInputMode('tile')">語順タップ</button>
       <button id="btn-type-mode" onclick="setInputMode('type')">タイピング</button>
@@ -79,11 +81,12 @@
       <option value="review">★ 復習リストのみ（間違えた問題）</option>
     </select>
     <select id="lec-filter" onchange="resetDeck()">
-      <option value="all">すべての回（4回分）</option>
+      <option value="all">すべての回（5回分）</option>
       <option value="6">ホームズ / 表現1-5 / オバマ</option>
       <option value="7">第7回（詩2編 / 料理）</option>
       <option value="8">第8回（ゲティスバーグ / 飛行）</option>
       <option value="9">第9回（Snopes記事 / Punting）</option>
+      <option value="11" selected>第11回（アリス / 表現1-3 / スクリプト）</option>
     </select>
     <button onclick="shuffleDeck()">シャッフル</button>
   </div>
@@ -92,6 +95,8 @@
     <span id="progress-text">問題 1 / 1</span>
     <span id="score-text">正解: 0 | 復習リスト: 0</span>
   </div>
+
+  <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
 
   <div class="quiz-card">
     <div class="badge-row">
@@ -200,13 +205,57 @@ const QUESTIONS = [
   { lec:"9", cat:"list", dir:"日→英", q:"ポールを川のなかに立てれば、うまくつかまることができるからね、ボートのなかに乗りこむために。", a:"So if you stand the pole up in the river, and then you've got a nice handhold for getting in the boat.", note:"handhold = 手がかり、つかまる所" },
   { lec:"9", cat:"list", dir:"日→英", q:"私一人で行くんですか?!", a:"Am I doing it on my own?!", note:"on one's own = 一人で、自力で" },
   { lec:"9", cat:"list", dir:"日→英", q:"はっきり言えますが、これは見かけほど簡単な作業ではありません。", a:"I can confirm, this isn't as easy as it looks.", note:"confirm = 断言する、確認する / as easy as it looks = 見かけほど簡単" },
-  { lec:"9", cat:"list", dir:"日→英", q:"世界でいちばんリラックスできることとは言えないですね、正直…だって簡単なものではないから。", a:"It's not the most relaxing thing in the world, to be honest, because it's not easy.", note:"to be honest = 正直に言うと" }
+  { lec:"9", cat:"list", dir:"日→英", q:"世界でいちばんリラックスできることとは言えないですね、正直…だって簡単なものではないから。", a:"It's not the most relaxing thing in the world, to be honest, because it's not easy.", note:"to be honest = 正直に言うと" },
+  {"lec": "11", "cat": "text", "dir": "英→日", "q": "Alice sighed wearily.", "a": "アリスはうんざりしてため息をついた。", "chunks": ["アリスは", "うんざりして", "ため息をついた。"], "distractors": ["嬉しそうに", "笑った。"], "note": "sigh wearily = うんざりしてため息をつく"},
+  {"lec": "11", "cat": "text", "dir": "英→日", "q": "“I think you might do something better with the time,” she said, “than wasting it in asking riddles that have no answers.”", "a": "「答えのないなぞなぞを出して時間を無駄にするより、もっと時間を大事にすればいいのに」とアリスは言った。", "chunks": ["「答えのないなぞなぞを出して", "時間を無駄にするより、", "もっと時間を大事にすればいいのに」と", "アリスは言った。"], "distractors": ["「答えのある問題を解いて", "帽子屋は言った。"], "note": "waste A in doing = Aを〜して無駄にする / riddle = なぞなぞ"},
+  {"lec": "11", "cat": "text", "dir": "英→日", "q": "“If you knew Time as well as I do,” said the Hatter, “you wouldn't talk about wasting it. It's him.”", "a": "「あんた、おれくらい時間君を知っていたら、そんなふうに『無駄にする』なんて言いやしない。時間は『彼』なんだ」と帽子屋は言った。", "chunks": ["「あんた、おれくらい時間君を知っていたら、", "そんなふうに『無駄にする』なんて言いやしない。", "時間は『彼』なんだ」と", "帽子屋は言った。"], "distractors": ["時間は『それ』なんだ」と", "アリスは言った。"], "note": "If you knew... you wouldn't... は仮定法 / Timeは擬人化されているのでhim"},
+  {"lec": "11", "cat": "text", "dir": "英→日", "q": "“I don't know what you mean,” said Alice.", "a": "「なんだか、よくわからないわ」とアリスは言った。", "chunks": ["「なんだか、", "よくわからないわ」と", "アリスは言った。"], "distractors": ["「よく分かったわ」と", "帽子屋は言った。"], "note": "what you mean = あなたの言っていること"},
+  {"lec": "11", "cat": "text", "dir": "英→日", "q": "“Of course you don't!” the Hatter said, tossing his head contemptuously. “I dare say you never even spoke to Time!”", "a": "「わかってたまるかよ。時間君と口を聞いたこともないくせに」と帽子屋は、軽蔑したように頭をそらして言った。", "chunks": ["「わかってたまるかよ。", "時間君と口を聞いたこともないくせに」と帽子屋は、", "軽蔑したように頭をそらして言った。"], "distractors": ["時間君と毎日話しているくせに」と帽子屋は、", "優しく微笑んで言った。"], "note": "I dare say 〜 = きっと〜だろう / toss one's head contemptuously = 軽蔑したように頭をそらす"},
+  {"lec": "11", "cat": "text", "dir": "英→日", "q": "“Perhaps not,” Alice cautiously replied; “but I know I have to beat time when I learn music.”", "a": "「そうかもしれないわ」とアリスは用心深く答えた。「でも、音楽を習うときには拍子を取らなきゃいけないことは知っているわ」", "chunks": ["「そうかもしれないわ」とアリスは用心深く答えた。", "「でも、音楽を習うときには", "拍子を取らなきゃいけないことは", "知っているわ」"], "distractors": ["「そうかもしれないわ」と帽子屋は用心深く答えた。", "時間を止めなきゃいけないことは"], "note": "cautiously = 用心深く / beat time = 拍子を取る"},
+  {"lec": "11", "cat": "text", "dir": "英→日", "q": "“Ah! That accounts for it,” said the Hatter. “He won't stand beating.”", "a": "「ああ、それでわかった」と帽子屋は言った。「彼は『打たれること』に耐えられないんだ」", "chunks": ["「ああ、それでわかった」と帽子屋は言った。", "「彼は", "『打たれること』に耐えられないんだ」"], "distractors": ["「ああ、それでは説明がつかない」と帽子屋は言った。", "『拍子を取ること』が大好きなんだ」"], "note": "account for 〜 = 〜の理由を説明する / stand doing = 〜されることに耐える"},
+  {"lec": "11", "cat": "text", "dir": "英→日", "q": "“Now, if you only kept on good terms with him, he'd do almost anything you liked with the clock.”", "a": "「いいかい、彼と仲良くしておきさえすれば、時計をあんたの好きなように、ほとんど何でもしてくれるんだ」", "chunks": ["「いいかい、彼と仲良くしておきさえすれば、", "時計をあんたの好きなように、", "ほとんど何でもしてくれるんだ」"], "distractors": ["「いいかい、彼と喧嘩しさえすれば、", "何もしてくれないんだ」"], "note": "keep on good terms with 〜 = 〜と仲の良い関係を保つ"},
+  {"lec": "11", "cat": "text", "dir": "英→日", "q": "“For instance, suppose it were nine o'clock in the morning, just time to begin lessons: you'd only have to whisper a hint to Time, and round goes the clock in a twinkling! Half-past one, time for dinner!”", "a": "「たとえば、朝9時で、ちょうど授業が始まる時刻だとしよう。時間君にそっと一言ほのめかしさえすれば、時計はあっという間にぐるっと回る。1時半、食事の時間だ」", "chunks": ["「たとえば、朝9時で、", "ちょうど授業が始まる時刻だとしよう。", "時間君にそっと一言ほのめかしさえすれば、", "時計はあっという間にぐるっと回る。", "1時半、食事の時間だ」"], "distractors": ["「たとえば、朝9時半で、", "時計はゆっくり止まる。", "12時半、食事の時間だ」"], "note": "suppose it were... = 〜だとしよう（仮定法）/ in a twinkling = あっという間に / half-past one = 1時半"},
+  {"lec": "11", "cat": "expr", "dir": "日→英", "q": "これ壊れたよ！", "a": "It broke on me!", "note": "動詞 + on + 人：自分のところで起きた困りごと"},
+  {"lec": "11", "cat": "expr", "dir": "日→英", "q": "ドタキャンされたよ。", "a": "She cancelled on me!", "note": "cancel on me = 直前にキャンセルされる"},
+  {"lec": "11", "cat": "expr", "dir": "日→英", "q": "電話が切れた／充電が切れた。", "a": "My phone died on me.", "note": "die on me = 使っている最中に切れる"},
+  {"lec": "11", "cat": "expr", "dir": "日→英", "q": "車が故障した。", "a": "The car broke down on us.", "note": "break down = 故障する"},
+  {"lec": "11", "cat": "expr", "dir": "日→英", "q": "それはうまくいかないよ。", "a": "That doesn't work.", "note": "work = 機能する、うまくいく、使える"},
+  {"lec": "11", "cat": "expr", "dir": "日→英", "q": "その時間は都合が悪い。", "a": "That time doesn't work for me.", "note": "work for me = 私の都合に合う"},
+  {"lec": "11", "cat": "expr", "dir": "日→英", "q": "この計画はうまくいかない。", "a": "This plan won't work.", "note": "won't work = うまくいかないだろう"},
+  {"lec": "11", "cat": "expr", "dir": "日→英", "q": "それで大丈夫？", "a": "Does that work for you?", "note": "Does that work for you? = それで大丈夫？"},
+  {"lec": "11", "cat": "expr", "dir": "日→英", "q": "うまくできない。苦戦している。", "a": "I'm struggling.", "note": "struggle = 苦戦している、手こずっている"},
+  {"lec": "11", "cat": "expr", "dir": "日→英", "q": "この問題に手こずっている。", "a": "I'm struggling with this problem.", "note": "struggle with 〜 = 〜に苦戦している / struggle to do = 〜するのに苦労している"},
+  {"lec": "11", "cat": "list", "dir": "日→英", "q": "来てくれてありがとう。デートに行かなきゃいけないんだけど、どうしたらいいか分からないから、アドバイスをくれないかな。", "a": "Thank you, guys, for coming. I have to go on a date. I don't know what to do, so maybe you can give me some advice.", "note": "go on a date = デートに行く"},
+  {"lec": "11", "cat": "list", "dir": "日→英", "q": "プレゼントをあげたら。", "a": "Give her a present.", "note": "give 人 物 = 人に物をあげる"},
+  {"lec": "11", "cat": "list", "dir": "日→英", "q": "プレゼント？どんなプレゼントがいいかな？", "a": "Give her a present? What kind of present?", "note": "What kind of 〜? = どんな〜？"},
+  {"lec": "11", "cat": "list", "dir": "日→英", "q": "彼女がお店に入っていくとき、彼女を盗み見して、欲しそうにしているものを買えばいいんだよ。", "a": "What you could do, when she goes to a shop, you could like spy on her and then buy her things that she like goes after.", "note": "spy on 〜 = 〜を盗み見る / go after 〜 = 〜を欲しがる、追う"},
+  {"lec": "11", "cat": "list", "dir": "日→英", "q": "いい考えだね、彼女をスパイするのはいい考えだ。", "a": "That's a good idea. Spying on her is a really good idea.", "note": "spying on her が主語（動名詞）"},
+  {"lec": "11", "cat": "list", "dir": "日→英", "q": "何を着たらいいんだろう？かっこいい人たちってどんな格好をする？", "a": "Do you know what I should wear? What do cool people wear?", "note": "what I should wear = 何を着るべきか"},
+  {"lec": "11", "cat": "list", "dir": "日→英", "q": "彼が着ているやつ？", "a": "What he's wearing?", "note": "what he's wearing = 彼が着ているもの"},
+  {"lec": "11", "cat": "list", "dir": "日→英", "q": "皮のジャケット着たらいい。『グリース』に出てくるダニーみたいなのを着たらいい。", "a": "Wear a leather jacket, like, wear like Danny in Grease.", "note": "leather jacket = 皮のジャケット"},
+  {"lec": "11", "cat": "list", "dir": "日→英", "q": "皮のズボンははかないほうがいいよ。温かくなったら、どんどんきつくなるから。", "a": "Do not wear leather shorts 'cause when the leather shorts heat up they go tighter and tighter and tighter.", "note": "'cause = because のくだけた形 / tighter and tighter = どんどんきつく"},
+  {"lec": "11", "cat": "list", "dir": "日→英", "q": "そうしたら、そのズボンをもう一度ずり上げることができなくなっちゃうんだ！", "a": "And then you can't pull your shorts back up again!", "note": "pull up = ずり上げる"},
+  {"lec": "11", "cat": "list", "dir": "日→英", "q": "でもどうしてズボン脱いでるの？", "a": "Why are the shorts off?", "note": "be off = 脱げている、外れている"},
+  {"lec": "11", "cat": "list", "dir": "日→英", "q": "髪のスタイリングをしなよ。髪を切りに行きなよ。", "a": "Style your hair up. Go for a haircut.", "note": "style one's hair = 髪をスタイリングする / go for a haircut = 髪を切りに行く"},
+  {"lec": "11", "cat": "list", "dir": "日→英", "q": "髪切らなきゃならない？", "a": "Do I need a haircut?", "note": "need a haircut = 髪を切る必要がある"},
+  {"lec": "11", "cat": "list", "dir": "日→英", "q": "だよね。切ったほうがいいよね。", "a": "I probably do, you're right.", "note": "I probably do = たぶんそうだね（need a haircutを受ける）"},
+  {"lec": "11", "cat": "list", "dir": "日→英", "q": "何か、言わないほうがいいことってあるかな？", "a": "Is there anything I should not say?", "note": "anything I should not say = 言わないほうがいいこと"},
+  {"lec": "11", "cat": "list", "dir": "日→英", "q": "これは言っちゃだめだよ。「元気〜〜？」", "a": "Do not say this: \"How you doin'?\"", "note": "How you doin'? = 「元気？」のくだけた言い方"},
+  {"lec": "11", "cat": "list", "dir": "日→英", "q": "それは言っちゃだめ！", "a": "Do not say that.", "note": "Do not say that. = それは言っちゃだめ"},
+  {"lec": "11", "cat": "list", "dir": "日→英", "q": "とてもうまくいったとするよね、このデートが。そのあとどうなる？何をしたらいいの？", "a": "Say it's going really well, this date, what happens after the date? What do I do then?", "note": "Say 〜 = 仮に〜とする / go well = うまくいく"},
+  {"lec": "11", "cat": "list", "dir": "日→英", "q": "気のあるそぶりをしたらいいんだよ！", "a": "You can flirt!", "note": "flirt = 気のあるそぶりをする"},
+  {"lec": "11", "cat": "list", "dir": "日→英", "q": "それってどうするの？", "a": "Oh, how do I do that?", "note": "How do I do that? = それってどうするの？"},
+  {"lec": "11", "cat": "list", "dir": "日→英", "q": "よくわかんないけど、カレブがどうしたらいいか知ってるよ。", "a": "I'm not sure. Caleb knows how to do it.", "note": "I'm not sure = よくわからない / how to do it = やり方"},
+  {"lec": "11", "cat": "list", "dir": "日→英", "q": "こういうポーズをするんだよ。", "a": "Do like a nice pose like this.", "note": "like this = こういうふうに"},
+  {"lec": "11", "cat": "list", "dir": "日→英", "q": "こう？こう？", "a": "Oh, like this? Like that?", "note": "like this / like that = こう？／そう？"}
 ];
 
 let deck = [];
 let currentIdx = 0;
 let score = 0;
 let reviewSet = new Set();
+try { reviewSet = new Set(JSON.parse(localStorage.getItem('english-quiz-review') || '[]')); } catch(e) { reviewSet = new Set(); }
+function saveReview(){ try{ localStorage.setItem('english-quiz-review', JSON.stringify([...reviewSet])); }catch(e){} }
 let inputMode = 'tile';
 let selectedTiles = [];
 let poolTiles = [];
@@ -334,7 +383,7 @@ function renderTiles() {
 function renderQuestion() {
   answered = false;
   const qObj = deck[currentIdx];
-  const lecMap = { "6": "ホームズ/表現1-5/オバマ", "7": "第7回", "8": "第8回", "9": "第9回", "-": "-" };
+  const lecMap = { "6": "ホームズ/表現1-5/オバマ", "7": "第7回", "8": "第8回", "9": "第9回", "11": "第11回 アリス/表現/スクリプト", "-": "-" };
   const catMap = { "text": "本文・詩・演説・記事", "expr": "今日の表現", "list": "リスニング", "reverse": "逆方向対策", "-": "-" };
 
   document.getElementById('q-lec').textContent = lecMap[qObj.lec] || qObj.lec;
@@ -343,6 +392,7 @@ function renderQuestion() {
   document.getElementById('q-prompt').textContent = qObj.q;
 
   document.getElementById('progress-text').textContent = `問題 ${currentIdx + 1} / ${deck.length}`;
+  document.getElementById('progress-fill').style.width = deck.length ? ((currentIdx + 1) / deck.length * 100) + '%' : '0%';
   document.getElementById('score-text').textContent = `正解: ${score} | 復習リスト: ${reviewSet.size}`;
 
   document.getElementById('result-box').style.display = 'none';
@@ -374,7 +424,7 @@ function normalizeEn(str) {
     .replace(/i'm/g, "i am").replace(/you're/g, "you are").replace(/it's/g, "it is")
     .replace(/isn't/g, "is not").replace(/didn't/g, "did not").replace(/doesn't/g, "does not")
     .replace(/can't/g, "cannot").replace(/cannot/g, "can not").replace(/let's/g, "let us")
-    .replace(/there's/g, "there is").replace(/you've/g, "you have").replace(/mins/g, "minutes")
+    .replace(/wouldn't/g, "would not").replace(/won't/g, "will not").replace(/don't/g, "do not").replace(/he'd/g, "he would").replace(/you'd/g, "you would").replace(/there's/g, "there is").replace(/you've/g, "you have").replace(/mins/g, "minutes")
     .replace(/[^a-z0-9\s]/g, '').replace(/\s+/g, ' ').trim();
 }
 
@@ -440,6 +490,7 @@ function checkAnswer() {
   } else {
     reviewSet.add(qObj.id);
   }
+  saveReview();
   document.getElementById('score-text').textContent = `正解: ${score} | 復習リスト: ${reviewSet.size}`;
 }
 
@@ -462,6 +513,7 @@ function markSelf(ok) {
     document.getElementById('result-title').className = 'result-title ng';
     document.getElementById('result-title').textContent = '★ 復習リストに追加しました';
   }
+  saveReview();
   document.getElementById('score-text').textContent = `正解: ${score} | 復習リスト: ${reviewSet.size}`;
 }
 
