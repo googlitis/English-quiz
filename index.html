@@ -121,21 +121,21 @@
 
   <div class="controls">
     <select id="cat-filter" onchange="resetDeck()">
-      <option value="ten" selected>10問セット（ランダム）</option>
-      <option value="recommended">おすすめ戦略セット（全出題範囲）</option>
-      <option value="text">① 本文・詩・演説・記事（英→日）</option>
-      <option value="expr">② 今日の表現（日→英）</option>
-      <option value="list">③ 動画・リスニング（日→英）</option>
-      <option value="reverse">④ サブ対策：逆方向（短文英訳・リスニング和訳）</option>
-      <option value="review">★ 復習リストのみ（間違えた問題）</option>
+      <option value="ten" selected>10問セット｜ランダム</option>
+      <option value="recommended">全範囲｜おすすめ</option>
+      <option value="text">本文｜英→日</option>
+      <option value="expr">表現｜日→英</option>
+      <option value="list">動画｜日→英</option>
+      <option value="reverse">逆方向｜サブ対策</option>
+      <option value="review">復習｜間違えた問題</option>
     </select>
     <select id="lec-filter" onchange="resetDeck()">
-      <option value="all">すべての回（5回分）</option>
-      <option value="6">ホームズ / 表現1-5 / オバマ</option>
-      <option value="7">第7回（詩2編 / 料理）</option>
-      <option value="8">第8回（ゲティスバーグ / 飛行）</option>
-      <option value="9">第9回（Snopes記事 / Punting）</option>
-      <option value="11" selected>第11回（アリス / 表現1-3 / スクリプト）</option>
+      <option value="all">全5回</option>
+      <option value="6">第6回｜ホームズ・オバマ</option>
+      <option value="7">第7回｜詩・料理動画</option>
+      <option value="8">第8回｜ゲティスバーグ・飛行動画</option>
+      <option value="9">第9回｜Snopes記事・Punting動画</option>
+      <option value="11" selected>第11回｜アリス・スクリプト動画</option>
     </select>
     <button onclick="shuffleDeck()">シャッフル</button>
   </div>
@@ -555,8 +555,8 @@ function renderTiles() {
 function renderQuestion() {
   answered = false;
   const qObj = deck[currentIdx];
-  const lecMap = { "6": "ホームズ/表現1-5/オバマ", "7": "第7回", "8": "第8回", "9": "第9回", "11": "第11回 アリス/表現/スクリプト", "-": "-" };
-  const catMap = { "text": "本文・詩・演説・記事", "expr": "今日の表現", "list": "リスニング", "reverse": "逆方向対策", "-": "-" };
+  const lecMap = { "6": "第6回", "7": "第7回", "8": "第8回", "9": "第9回", "11": "第11回", "-": "-" };
+  const catMap = { "text": "本文", "expr": "表現", "list": "動画", "reverse": "逆方向", "-": "-" };
 
   document.getElementById('q-lec').textContent = lecMap[qObj.lec] || qObj.lec;
   document.getElementById('q-cat').textContent = catMap[qObj.cat] || qObj.cat;
