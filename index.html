@@ -263,15 +263,8 @@ const QUESTIONS = [
   {"lec": "11", "cat": "text", "dir": "英→日", "q": "［2］“you'd only have to whisper a hint to Time, and round goes the clock in a twinkling!”", "a": "「時間君にそっと一言ほのめかしさえすれば、時計はあっという間にぐるっと回る」", "chunks": ["「時間君にそっと一言ほのめかしさえすれば、", "時計はあっという間にぐるっと回る」"], "distractors": ["「時間君に大声で命令しさえすれば、", "時計はゆっくり止まる」"], "note": "whisper a hint to 〜 = 〜にそっとほのめかす / in a twinkling = あっという間に"},
   {"lec": "11", "cat": "text", "dir": "英→日", "q": "［3］“Half-past one, time for dinner!”", "a": "「1時半、食事の時間だ」", "chunks": ["「1時半、", "食事の時間だ」"], "distractors": ["「12時半、", "授業の時間だ」"], "note": "half-past one = 1時半"},
   {"lec": "11", "cat": "expr", "dir": "日→英", "q": "これ壊れたよ！", "a": "It broke on me!", "note": "動詞 + on + 人：自分のところで起きた困りごと"},
-  {"lec": "11", "cat": "expr", "dir": "日→英", "q": "ドタキャンされたよ。", "a": "She cancelled on me!", "note": "cancel on me = 直前にキャンセルされる"},
-  {"lec": "11", "cat": "expr", "dir": "日→英", "q": "電話が切れた／充電が切れた。", "a": "My phone died on me.", "note": "die on me = 使っている最中に切れる"},
-  {"lec": "11", "cat": "expr", "dir": "日→英", "q": "車が故障した。", "a": "The car broke down on us.", "note": "break down = 故障する"},
   {"lec": "11", "cat": "expr", "dir": "日→英", "q": "それはうまくいかないよ。", "a": "That doesn't work.", "note": "work = 機能する、うまくいく、使える"},
-  {"lec": "11", "cat": "expr", "dir": "日→英", "q": "その時間は都合が悪い。", "a": "That time doesn't work for me.", "note": "work for me = 私の都合に合う"},
-  {"lec": "11", "cat": "expr", "dir": "日→英", "q": "この計画はうまくいかない。", "a": "This plan won't work.", "note": "won't work = うまくいかないだろう"},
-  {"lec": "11", "cat": "expr", "dir": "日→英", "q": "それで大丈夫？", "a": "Does that work for you?", "note": "Does that work for you? = それで大丈夫？"},
   {"lec": "11", "cat": "expr", "dir": "日→英", "q": "うまくできない。苦戦している。", "a": "I'm struggling.", "note": "struggle = 苦戦している、手こずっている"},
-  {"lec": "11", "cat": "expr", "dir": "日→英", "q": "この問題に手こずっている。", "a": "I'm struggling with this problem.", "note": "struggle with 〜 = 〜に苦戦している / struggle to do = 〜するのに苦労している"},
   {"lec": "11", "cat": "list", "dir": "日→英", "q": "来てくれてありがとう。", "a": "Thank you, guys, for coming.", "note": "thank you for coming = 来てくれてありがとう"},
   {"lec": "11", "cat": "list", "dir": "日→英", "q": "デートに行かなきゃいけないんだけど。", "a": "I have to go on a date.", "note": "go on a date = デートに行く"},
   {"lec": "11", "cat": "list", "dir": "日→英", "q": "どうしたらいいか分からないから、アドバイスをくれないかな。", "a": "I don't know what to do, so maybe you can give me some advice.", "note": "give me some advice = アドバイスをくれる"},
@@ -318,6 +311,9 @@ let selectedTiles = [];
 let poolTiles = [];
 let answered = false;
 let historyStack = [];
+let sessionWrongIds = [];
+let retryRound = false;
+let summaryMode = false;
 let suppressClickUntil = 0;
 
 function init() {
@@ -355,6 +351,9 @@ function resetDeck() {
   }
   currentIdx = 0;
   score = 0;
+  sessionWrongIds = [];
+  retryRound = false;
+  summaryMode = false;
   renderQuestion();
 }
 
@@ -575,6 +574,9 @@ function renderQuestion() {
   document.getElementById('btn-hint').style.display = qObj.id === -1 ? 'none' : 'inline-block';
   document.getElementById('hint-text').textContent='';
   document.getElementById('btn-next').style.display = 'none';
+  document.getElementById('btn-next').textContent = '次の問題へ →';
+  document.getElementById('answer-slots').style.display = inputMode==='tile' ? '' : 'none';
+  document.getElementById('word-pool').style.display = inputMode==='tile' ? '' : 'none';
 
   document.getElementById('type-input').value = '';
   buildTiles(qObj);
@@ -673,8 +675,10 @@ function checkAnswer() {
   if (isCorrect) {
     score++;
     reviewSet.delete(qObj.id);
+    sessionWrongIds = sessionWrongIds.filter(id=>id!==qObj.id);
   } else {
     reviewSet.add(qObj.id);
+    if(!sessionWrongIds.includes(qObj.id)) sessionWrongIds.push(qObj.id);
   }
   saveReview();
   document.getElementById('score-text').textContent = `正解: ${score} | 復習リスト: ${reviewSet.size}`;
@@ -685,6 +689,7 @@ function markSelf(ok) {
   if (ok) {
     if (reviewSet.has(qObj.id)) {
       reviewSet.delete(qObj.id);
+      sessionWrongIds = sessionWrongIds.filter(id=>id!==qObj.id);
       score++;
     }
     document.getElementById('result-box').className = 'result-box correct';
@@ -693,6 +698,7 @@ function markSelf(ok) {
   } else {
     if (!reviewSet.has(qObj.id)) {
       reviewSet.add(qObj.id);
+      if(!sessionWrongIds.includes(qObj.id)) sessionWrongIds.push(qObj.id);
       if (score > 0) score--;
     }
     document.getElementById('result-box').className = 'result-box incorrect';
@@ -703,8 +709,44 @@ function markSelf(ok) {
   document.getElementById('score-text').textContent = `正解: ${score} | 復習リスト: ${reviewSet.size}`;
 }
 
+function showSummary(){
+  summaryMode = true;
+  const wrong = sessionWrongIds.length;
+  document.getElementById('q-lec').textContent = retryRound ? '再挑戦の結果' : '結果';
+  document.getElementById('q-cat').textContent = wrong ? `間違い ${wrong}問` : '全問正解';
+  document.getElementById('q-dir').textContent = '-';
+  document.getElementById('prompt-text').textContent = wrong
+    ? `正解 ${score} / ${deck.length}。間違えた${wrong}問は復習リストにも残っています。`
+    : `正解 ${score} / ${deck.length}。このセットは完了です。`;
+  document.getElementById('answer-slots').style.display='none';
+  document.getElementById('word-pool').style.display='none';
+  document.getElementById('type-input').style.display='none';
+  document.getElementById('hint-text').textContent = wrong && !retryRound ? 'その場でもう一度解くか、復習フィルタで後日に回せます。' : '';
+  document.getElementById('result-box').style.display='none';
+  ['btn-check','btn-clear','btn-undo','btn-hint'].forEach(id=>document.getElementById(id).style.display='none');
+  const next=document.getElementById('btn-next');
+  next.style.display='inline-block';
+  next.textContent = wrong && !retryRound ? `間違えた${wrong}問だけもう一度` : 'もう一度最初から';
+  document.getElementById('progress-text').textContent = `完了 / ${deck.length}問`;
+  document.getElementById('progress-fill').style.width='100%';
+}
+function startRetry(){
+  const ids=[...sessionWrongIds];
+  deck = ids.map(id=>({ ...QUESTIONS[id], id }));
+  sessionWrongIds=[]; retryRound=true; summaryMode=false;
+  currentIdx=0; score=0;
+  document.getElementById('answer-slots').style.display='';
+  document.getElementById('word-pool').style.display='';
+  renderQuestion();
+}
 function nextQuestion() {
-  currentIdx = (currentIdx + 1) % deck.length;
+  if(summaryMode){
+    if(sessionWrongIds.length && !retryRound) startRetry();
+    else { document.getElementById('answer-slots').style.display=''; document.getElementById('word-pool').style.display=''; resetDeck(); }
+    return;
+  }
+  if(currentIdx >= deck.length-1){ showSummary(); return; }
+  currentIdx++;
   renderQuestion();
 }
 
